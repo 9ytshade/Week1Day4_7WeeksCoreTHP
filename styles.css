@@ -1,0 +1,162 @@
+:root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --accent: #9be7ff;
+    --muted: #9aa4b2;
+    --alive: #7ef29a;
+    --dead: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Inter, Segoe UI, system-ui, Arial;
+    margin: 0
+}
+
+body {
+    background: linear-gradient(180deg, #071427 0%, #0f2538 100%);
+    color: #e6eef6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+header {
+    margin-bottom: 12px
+}
+
+h1 {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+    color: var(--accent)
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.add-form,
+.game-controls {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.add-form input,
+.add-form select {
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: inherit
+}
+
+button {
+    background: var(--accent);
+    color: #052026;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+button[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: var(--card);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: transform .12s;
+}
+
+.card.turn {
+    outline: 2px dashed var(--accent)
+}
+
+.card:hover {
+    transform: translateY(-3px)
+}
+
+.card .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px
+}
+
+.card .name {
+    font-weight: 700
+}
+
+.stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px
+}
+
+.stat {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 6px;
+    border-radius: 6px;
+    font-size: .9rem
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap
+}
+
+.actions button {
+    background: #1b2e3a;
+    color: var(--accent);
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.03)
+}
+
+.targetable {
+    cursor: pointer;
+    outline: 2px solid transparent
+}
+
+.targetable.sel {
+    outline: 2px solid gold
+}
+
+.dead .hp {
+    color: var(--dead);
+    text-decoration: line-through
+}
+
+.small {
+    font-size: .85rem;
+    color: var(--muted)
+}
+
+.status {
+    margin-top: 6px
+}
+
+footer {
+    margin-top: 20px;
+    color: var(--muted)
+}
